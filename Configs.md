@@ -11,7 +11,7 @@ This is an optional JSON object which can be passed on startup to indicate the c
 We allow each course to specify multiple tokens. They can authenticate their requests with any of them. This is so that if they have multiple services interacting with Broadway, each service could be using a different token. That way if a token is compromised, not all of the infrastructure is affected.
 
 ### Grading Stage Config
-This defines a grading stage which is executed in a Docker container. This is used to define which Docker image to run and fine-tune its capabilities and options. This is defined in [definitions.py](../../blob/master/broadway_api/definitions.py).
+This defines a grading stage which is executed in a Docker container. This is used to define which Docker image to run and fine-tune its capabilities and options. This is defined in [definitions.py](../../blob/master/broadway/api/definitions.py).
 ```
 {
     "image": <Docker image name>,                              # REQUIRED
@@ -26,7 +26,7 @@ This defines a grading stage which is executed in a Docker container. This is us
 }
 ```
 Notes:
-- `image`: The image should exist on [Docker Hub](https://hub.docker.com/) if not built locally on the machine running the [Broadway Graders](https://github.com/illinois-cs241/broadway-grader).
+- `image`: The image should exist on [Docker Hub](https://hub.docker.com/) if not built locally on the machine running the [Broadway Graders](../../blob/master/broadway/grader).
 - `env`: Dict with string key value pairs which specify the environment variables (keys) and values to be injected into the environment. These variables will be private to only this grading stage.
 - `entrypoint`: Container [entrypoint](https://docs.docker.com/engine/reference/builder/#entrypoint)
 - `networking`: If set to false, will [disable the entire networking stack of the container](https://docs.docker.com/network/none/). Equivalent of using the flag `--network none`. Only the loopback device is created.
@@ -35,7 +35,7 @@ Notes:
 - `memory`: Specify hard limit on the [memory available to the container](https://docs.docker.com/engine/reference/commandline/run/#specify-hard-limits-on-memory-available-to-containers--m---memory).
 
 ### Grading Config
-This specifies the grading pipelines for an assignment. This is a crucial part of Broadway design because it dictates how grading jobs will be scheduled. This must be uploaded before grading runs can be scheduled for the assignment. This is defined in [definitions.py](../../blob/master/broadway_api/definitions.py). It uses the [grading stage config](#grading-stage-config) internally.
+This specifies the grading pipelines for an assignment. This is a crucial part of Broadway design because it dictates how grading jobs will be scheduled. This must be uploaded before grading runs can be scheduled for the assignment. This is defined in [definitions.py](../../blob/master/broadway/api/definitions.py). It uses the [grading stage config](#grading-stage-config) internally.
 ```
 {
     "pre_processing_pipeline": [grading_stage_1, grading_stage_2, ...],    # OPTIONAL: default = None
