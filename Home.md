@@ -1,5 +1,5 @@
 ## What is Broadway?
-Broadway is a distributed system which aims at distributing grading jobs across many grading machines and providing a user-friendly interface for courses to specify grading runs. It consists of a master node (the [Broadway API](https://github.com/illinois-cs241/broadway/tree/master/broadway/api)) and many worker nodes ([Broadway Graders](https://github.com/illinois-cs241/broadway/tree/master/broadway/grader)).
+Broadway is a distributed system which aims at distributing grading jobs across many grading machines and providing a user-friendly interface for courses to specify grading runs. It consists of a master node (the [Broadway API](../../blob/master/broadway/api)) and many worker nodes ([Broadway Graders](../../blob/master/broadway/grader)).
 
 ## What is the goal?
 The overarching aim of this project is to provide a generic interface to a distributed autograding system that multiple courses can use. We aim at providing the following benefits:
