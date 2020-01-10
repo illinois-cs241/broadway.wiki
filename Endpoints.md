@@ -30,9 +30,9 @@ URI Parameters:
 - `course_id`- unique identifier for a course
 - `assignment_name` - unique identifier for an assignment within a course
 
-**GET** - Returns the [grading config](../wiki/Configs#grading-config) if it exists. The response body will have the exact same config that was uploaded.
+**GET** - Returns the [grading config](../Configs#grading-config) if it exists. The response body will have the exact same config that was uploaded.
 
-**POST** - Body should be the [grading config](../wiki/Configs#grading-config). Saves the assignment config under the given course and assignment name.
+**POST** - Body should be the [grading config](../Configs#grading-config). Saves the assignment config under the given course and assignment name.
 
 ***
 
@@ -45,7 +45,7 @@ URI Parameters:
 - `course_id`- unique identifier for a course
 - `assignment_name` - unique identifier for an assignment within a course
 
-**POST** - Body should be the [run-time environment variables config](../wiki/Configs#run-time-environment-variables). This will determine the number of student grading jobs.
+**POST** - Body should be the [run-time environment variables config](../Configs#run-time-environment-variables). This will determine the number of student grading jobs.
 
 Response Format:
 ```
@@ -65,7 +65,7 @@ URI Parameters:
 - `course_id`- unique identifier for a course
 - `run_id` - unique identifier for the grading run
 
-**GET** - Shows the state of all the grading jobs under this grading request. The response contains `job id` to `state` mappings. These job ids are important to get the logs for that job. Hence this endpoint can also be used to get all the job ids. 
+**GET** - Shows the state of all the grading jobs under this grading request. The response contains `job-id` to `state` mappings. These job ids are important to get the logs for that job. Hence this endpoint can also be used to get all the job ids. 
 
 The grading job state is a string which will represent one of the following states:
 - QUEUED - the grading job has been added to the run queue
@@ -78,8 +78,8 @@ The grading run state is a string which will represent one of the following stat
 - PRE_PROCESSING_STAGE - the pre-processing job has been scheduled and is potentially running
 - STUDENTS_STAGE - the students grading jobs have been scheduled and are running (implies that if there was a pre-processing job, it was successful)
 - POST_PROCESSING_STAGE - the post-processing job has been scheduled and is potentially running
-- FINISHED - Grading run is complete. pre/post processing jobs (if they existed) were successful. All grading jobs have finished executing.
-- FAILED - Grading run failed. Either pre/post processing jobs failed.
+- FINISHED - Grading run is complete. pre/post-processing jobs (if they existed) were successful. All grading jobs have finished executing.
+- FAILED - Grading run failed. Either pre/post-processing jobs failed.
 
 Response Format:
 ```
@@ -129,7 +129,7 @@ URI Parameters:
 |:-----:|:-------------------------------------------------------:|
 |  all  | Returns all the worker nodes available for this course. |
 
-**GET** - Shows the worker nodes available for a specific course filtered by the scope the user wants. This endpoint shows the worker node status (alive/dead, busy/available, number of jobs processes, hostname). Can be used to get an overview of the system health. Currently, all worker nodes are available to all courses but later we can have a quota or some policy as to how much of the grading cluster a course has access to.
+**GET** - Shows the worker nodes available for a specific course filtered by the scope the user wants. This endpoint shows the worker node status (alive/dead, busy/available, number of jobs processes, hostname). It can be used to get an overview of the system's health. Currently, all worker nodes are available to all courses but later we can have a quota or some policy as to how much of the grading cluster a course has access to.
 
 Response Format:
 ```
