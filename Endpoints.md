@@ -63,7 +63,7 @@ Used to get the grading run status
 
 URI Parameters:
 - `course_id`- unique identifier for a course
-- `run_id` - unique identifier for the grading run
+- `run_id` - unique identifier for a grading run
 
 **GET** - Shows the state of all the grading jobs under this grading request. The response contains `job-id` to `state` mappings. These job ids are important to get the logs for that job. Hence this endpoint can also be used to get all the job ids. 
 
@@ -101,8 +101,8 @@ Used to get grading job logs.
 **Endpoint** - `/api/v1/grading_job_log/[course_id]/[job_id]`
 
 URI Parameters:
-- `course_id`- the unique identifier for a course
-- `job_id` - the unique identifier for the grading job
+- `course_id`- unique identifier for a course
+- `job_id` - unique identifier for a grading job
 
 **GET** - Used to get grading job logs. This will be the `stdout` and `stderr` from all the containers which were run. This is meant to be used for debugging purposes.
 
@@ -122,7 +122,7 @@ Used to assess system health.
 **Endpoint** - `/api/v1/worker/[course_id]/[scope]`
 
 URI Parameters:
-- `course_id`- the unique identifier for a course
+- `course_id`- unique identifier for a course
 - `scope` - the filter applied to the response.
 
 | Scope |                       Description                       |
@@ -144,4 +144,43 @@ Response Format:
        ]
 }
 ```
+***
+
+### Course Queue Length
+Used to determine how many grading jobs are queued for a given course.
+
+**Endpoint** - `/api/v1/queue/[course_id]/length`
+
+URI Parameters:
+- `course_id`- unique identifier for a course
+
+**GET** - Used to get the length of a course's grading job queue.
+
+Response Format:
+```
+{
+    "length": <queue length>
+}
+```
+
+***
+
+### Grading Job Queue Position
+Used to determine how many grading jobs are in front of a given job within its course's queue.
+
+**Endpoint** - `/api/v1/queue/[course_id]/[job_id]/position`
+
+URI Parameters:
+- `course_id`- unique identifier for a course
+- `job_id` - unique identifier for a grading job
+
+**GET** - Used to get how many grading jobs are in front of a given job. For example, if `0` is returned, the given job is at the front of the course's queue.
+
+Response Format:
+```
+{
+    "position": <queue position>
+}
+```
+
 ***
