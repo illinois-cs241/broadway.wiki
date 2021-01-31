@@ -200,7 +200,12 @@ SSE event name - `status_update`
 
 Response format:
 ```
-event: status_update\ndata: JSON_BLOB\n\n
+event: status_update\ndata: [JSON_BLOB]\n\n
+```
+
+Example response:
+```
+event: status_update\ndata: {"type": "state", "data": "STARTED"}\n\n
 ```
 
 JSON blob format:
