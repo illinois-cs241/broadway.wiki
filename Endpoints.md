@@ -184,3 +184,36 @@ Response Format:
 ```
 
 ***
+
+### Grading Job Information Stream
+Subscribe to server-sent events regarding the progress of a grading job.
+
+**Endpoint** - `/api/v1/stream/[course_id]/[job_id]`
+
+URI Parameters:
+- `course_id`- unique identifier for a course
+- `job_id` - unique identifier for a grading job
+
+**GET** - Receive events from the server about the selected job.
+
+SSE event name - `status_update`
+
+Response format:
+```
+event: status_update\ndata: JSON_BLOB\n\n
+```
+
+JSON blob format:
+```
+{
+  "type": [update type],
+  "data": [relevant data]
+}
+```
+
+| Update Type | Data Value | Description |
+|-|-|-|
+|`"state"`|`"STARTED"`|Sent when a job is pulled from the queue and started|
+|`"state"`|`"FINISHED"`|Sent when a job successfully finishes|
+|`"state"`|`"FAILED"`|Sent when a job fails|
+|`"position"`|A non-negative integer|The job's new position in the queue|
