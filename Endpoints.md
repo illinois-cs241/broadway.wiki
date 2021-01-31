@@ -216,4 +216,4 @@ JSON blob format:
 |`"state"`|`"STARTED"`|Sent when a job is pulled from the queue and started|
 |`"state"`|`"FINISHED"`|Sent when a job successfully finishes|
 |`"state"`|`"FAILED"`|Sent when a job fails|
-|`"position"`|A non-negative integer|The job's new position in the queue|
+|`"position"`|A non-negative integer|The job's new position in the queue. Sent when a job is pulled from the queue.|
