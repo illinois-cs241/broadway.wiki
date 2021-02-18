@@ -4,11 +4,14 @@ Broadway involves a lot of JSON configs. This page aims to consolidate these con
 This is an optional JSON object which can be passed on startup to indicate the courses using Broadway and their respective tokens. If this is not provided, Broadway defaults to using what's available in the database. If this is provided, it will overwrite the courses specified in the database.
 ```
 {
-    <course-id>: [<token1>, <token2>, ...],
+    <course-id>: {
+        "tokens": [<token1>, <token2>, ...],
+        "query_tokens": [<query_token1>, <query_token2>, ....]
+    },
     ...
 }
 ```
-We allow each course to specify multiple tokens. They can authenticate their requests with any of them. This is so that if they have multiple services interacting with Broadway, each service could be using a different token. That way if a token is compromised, not all of the infrastructure is affected.
+There are two types of tokens: (admin) tokens and query tokens. You can use admin tokens for any kind of request at any endpoint, such as upload assignment or start a grading run. On the other hand, query tokens are like "view-only" tokens. They only give you access to non-sensitive information such as querying job status. The purpose of query tokens is that even if they are compromised, they can't be used to do any damage. We allow each course to specify multiple tokens of both kind.
 
 ### Grading Stage Config
 This defines a grading stage which is executed in a Docker container. This is used to define which Docker image to run and fine-tune its capabilities and options. This is defined in [definitions.py](../../blob/master/broadway/api/definitions.py).
