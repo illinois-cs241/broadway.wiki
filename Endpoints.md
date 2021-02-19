@@ -26,6 +26,8 @@ Used to add or get the grading config for an assignment under a particular cours
 
 **Endpoint** - `/api/v1/grading_config/[course_id]/[assignment_name]`
 
+Tokens allowed: _admin only_
+
 URI Parameters:
 - `course_id`- unique identifier for a course
 - `assignment_name` - unique identifier for an assignment within a course
@@ -40,6 +42,8 @@ URI Parameters:
 Used to **start an autograder run** for an assignment. Schedules all the grading jobs in the correct order. The preprocessing job is run first if it exists. Once that is successful, the student grading jobs are scheduled and executed parallelly across multiple graders. Once all the student grading jobs have finished executing (succeeded or failed), the post-processing job will be scheduled.
 
 **Endpoint** - `/api/v1/grading_run/[course_id]/[assignment_name]`
+
+Tokens allowed: _admin only_
 
 URI Parameters:
 - `course_id`- unique identifier for a course
@@ -60,6 +64,8 @@ Response Format:
 Used to get the grading run status
 
 **Endpoint** - `/api/v1/grading_run_status/[course_id]/[run_id]`
+
+Tokens allowed: _admin or query_
 
 URI Parameters:
 - `course_id`- unique identifier for a course
@@ -100,6 +106,8 @@ Used to get grading job logs.
 
 **Endpoint** - `/api/v1/grading_job_log/[course_id]/[job_id]`
 
+Tokens allowed: _admin only_
+
 URI Parameters:
 - `course_id`- unique identifier for a course
 - `job_id` - unique identifier for a grading job
@@ -120,6 +128,8 @@ Response Format:
 Used to assess system health.
 
 **Endpoint** - `/api/v1/worker/[course_id]/[scope]`
+
+Tokens allowed: _admin only_
 
 URI Parameters:
 - `course_id`- unique identifier for a course
@@ -151,6 +161,8 @@ Used to determine how many grading jobs are queued for a given course.
 
 **Endpoint** - `/api/v1/queue/[course_id]/length`
 
+Tokens allowed: _admin only_
+
 URI Parameters:
 - `course_id`- unique identifier for a course
 
@@ -169,6 +181,8 @@ Response Format:
 Used to determine how many grading jobs are in front of a given job within its course's queue.
 
 **Endpoint** - `/api/v1/queue/[course_id]/[job_id]/position`
+
+Tokens allowed: _admin or query_
 
 URI Parameters:
 - `course_id`- unique identifier for a course
@@ -189,6 +203,8 @@ Response Format:
 Subscribe to server-sent events regarding the progress of a grading job.
 
 **Endpoint** - `/api/v1/stream/[course_id]/[job_id]`
+
+Tokens allowed: _admin or query_
 
 URI Parameters:
 - `course_id`- unique identifier for a course
