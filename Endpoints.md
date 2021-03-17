@@ -112,7 +112,7 @@ URI Parameters:
 - `course_id`- unique identifier for a course
 - `run_id` - unique identifier for a grading run
 
-**GET** - Shows the environments for each grading job within the specifies grading run. The response consists of `job-id` to `env` mappings, and each environment is itself a mapping between `env-variable` and a list of `env-values`.
+**GET** - Shows the environments for each grading job within the specifies grading run. The response consists of `job-id` to `env` mappings, and each environment is itself a mapping between `env-variable`'s and a list of `env-value`'s.
 
 Response Format:
 ```
