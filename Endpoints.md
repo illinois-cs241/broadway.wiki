@@ -112,15 +112,15 @@ URI Parameters:
 - `course_id`- unique identifier for a course
 - `run_id` - unique identifier for a grading run
 
-**GET** - Shows the environments for each grading job within the specifies grading run. The response consists of `job-id` to `env` mappings, and each environment is itself a mapping between `env-variable`'s and a list of `env-value`'s.
+**GET** - Shows the environments for each grading job within the specifies grading run. The response consists of `job-id` to `env` mappings, and each environment is itself a mapping between `env-variable`'s and a list of `env-value`'s. We use a list because each job has multiple stages, so we retain the `env-value`'s from every stage if they are different.
 
 Response Format:
 ```
 {
-     "pre_processing_env": {<pre-processing-job-id>: <grading job environment>},
-     "post_processing_job": {<post-processing-job-id>: <grading job environment>},
+     "pre_processing_env": {<pre-processing-job-id>: {<env-variable>: [<env-value>, ...]}},
+     "post_processing_job": {<post-processing-job-id>: {<env-variable>: [<env-value>, ...]}},
      "student_jobs": {
-              <job-id>: <grading job environment>, ...
+              <job-id>: {<env-variable>: [<env-value>, ...]}, ...
      }
 }
 ```
