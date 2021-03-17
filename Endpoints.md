@@ -101,6 +101,32 @@ Response Format:
 
 ***
 
+### Grading Run Environment
+Used to get the grading run status
+
+**Endpoint** - `/api/v1/grading_run_env/[course_id]/[run_id]`
+
+Tokens allowed: _admin only_
+
+URI Parameters:
+- `course_id`- unique identifier for a course
+- `run_id` - unique identifier for a grading run
+
+**GET** - Shows the environments for each grading job within the specifies grading run. The response consists of `job-id` to `env` mappings, and each environment is itself a mapping between `env-variable` and a list of `env-values`.
+
+Response Format:
+```
+{
+     "pre_processing_env": {<pre-processing-job-id>: <grading job environment>},
+     "post_processing_job": {<post-processing-job-id>: <grading job environment>},
+     "student_jobs": {
+              <job-id>: <grading job environment>, ...
+     }
+}
+```
+
+***
+
 ### Grading Job Log
 Used to get grading job logs.
 
