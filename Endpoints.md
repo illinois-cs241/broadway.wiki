@@ -118,8 +118,8 @@ Response Format:
 ```
 {
      "pre_processing_env": {<pre-processing-job-id>: {<env-variable>: [<env-value>, ...]}},
-     "post_processing_job": {<post-processing-job-id>: {<env-variable>: [<env-value>, ...]}},
-     "student_jobs": {
+     "post_processing_env": {<post-processing-job-id>: {<env-variable>: [<env-value>, ...]}},
+     "student_env": {
               <job-id>: {<env-variable>: [<env-value>, ...]}, ...
      }
 }
