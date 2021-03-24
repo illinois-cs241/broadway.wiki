@@ -102,7 +102,7 @@ Response Format:
 ***
 
 ### Grading Run Environment
-Used to get the grading run status
+Used to get the grading run environment variable
 
 **Endpoint** - `/api/v1/grading_run_env/[course_id]/[run_id]`
 
